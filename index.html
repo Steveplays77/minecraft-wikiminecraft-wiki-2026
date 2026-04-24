@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Minecraft Wiki Pro</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial;
+      background: #0f0f0f;
+      color: white;
+    }
+
+    header {
+      background: #2ecc71;
+      padding: 15px;
+      text-align: center;
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .container {
+      padding: 20px;
+      text-align: center;
+    }
+
+    input {
+      padding: 10px;
+      width: 70%;
+      border-radius: 6px;
+      border: none;
+    }
+
+    button {
+      padding: 10px;
+      border: none;
+      border-radius: 6px;
+      background: #2ecc71;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .card {
+      margin-top: 20px;
+      background: #222;
+      padding: 15px;
+      border-radius: 10px;
+      display: inline-block;
+      max-width: 350px;
+    }
+
+    img {
+      margin-top: 10px;
+    }
+
+    .small {
+      font-size: 12px;
+      color: #aaa;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>🧱 Minecraft Wiki Pro</header>
+
+<div class="container">
+
+  <input id="search" placeholder="Search block (e.g. stone, furnace)">
+  <br>
+  <button onclick="searchBlock()">Search</button>
+
+  <div id="result"></div>
+
+</div>
+
+<script>
+
+const blocks = {
+  "stone": {
+    info: "Basic underground building block.",
+    img: "https://minecraft.wiki/images/Stone_JE3_BE2.png"
+  },
+  "dirt": {
+    info: "Used for farming and terrain.",
+    img: "https://minecraft.wiki/images/Dirt_JE2_BE2.png"
+  },
+  "grass block": {
+    info: "Top surface of land.",
+    img: "https://minecraft.wiki/images/Grass_Block_JE7_BE6.png"
+  },
+  "crafting table": {
+    info: "Used to craft most items.",
+    img: "https://minecraft.wiki/images/Crafting_Table_JE4_BE3.png"
+  },
+  "furnace": {
+    info: "Used to smelt ores and cook food.",
+    img: "https://minecraft.wiki/images/Furnace_JE3_BE2.png"
+  },
+  "chest": {
+    info: "Stores items safely.",
+    img: "https://minecraft.wiki/images/Chest_JE2_BE2.png"
+  },
+  "diamond ore": {
+    info: "Drops diamonds for tools and armor.",
+    img: "https://minecraft.wiki/images/Diamond_Ore_JE3_BE2.png"
+  },
+  "iron ore": {
+    info: "Smelt into iron ingots.",
+    img: "https://minecraft.wiki/images/Iron_Ore_JE3_BE2.png"
+  },
+  "redstone": {
+    info: "Used for machines and circuits.",
+    img: "https://minecraft.wiki/images/Redstone_Dust_JE3_BE2.png"
+  },
+  "creeper": {
+    info: "Explodes when close to player.",
+    img: "https://minecraft.wiki/images/Creeper_JE3_BE2.png"
+  }
+};
+
+function searchBlock() {
+  let input = document.getElementById("search").value.toLowerCase();
+  let b = blocks[input];
+
+  if (b) {
+    document.getElementById("result").innerHTML = `
+      <div class="card">
+        <h2>${input.toUpperCase()}</h2>
+        <img src="${b.img}" width="120"><br>
+        <p>${b.info}</p>
+      </div>
+    `;
+  } else {
+    document.getElementById("result").innerHTML = `
+      <div class="card">
+        <h2>${input.toUpperCase()}</h2>
+        <p>📘 Not in database yet</p>
+        <p class="small">But this block exists in Minecraft.</p>
+      </div>
+    `;
+  }
+}
+
+</script>
+
+</body>
+</html>
